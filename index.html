@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一人公司体检表 · 20 题自测</title>
+<meta name="description" content="免费的一人公司自检工具：20 道题评估定位、报价、获客、交付与财务五个维度，3 分钟给出得分和下一步建议。">
+<style>
+:root{--bg:#070807;--panel:#111310;--panel2:#0b0d0a;--ink:#f3eee3;--muted:#a49e91;--line:#2b2d27;--gold:#c9a96a;--gold2:#e7d3a5;--red:#f0b4a8;--serif:Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 75% -10%,rgba(201,169,106,.12),transparent 60%),var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}.wrap{width:min(940px,calc(100% - 32px));margin:0 auto;padding:54px 0 70px}
+.eyebrow{display:inline-block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em}.top{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:10px;margin-bottom:36px}.top a{color:var(--gold2);text-decoration:none}
+h1{font-family:var(--serif);font-size:clamp(38px,5vw,56px);line-height:1.08;letter-spacing:-1.5px;margin:10px 0 12px;color:#f5f0e6}.lead{max-width:680px;margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.9}.meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:27px}.meta span{padding:5px 10px;border:1px solid #3a3528;border-radius:99px;color:var(--gold2);font-size:9px}
+.progress{position:sticky;top:10px;z-index:4;display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:rgba(13,15,12,.94);color:var(--muted);font-size:10px}.progress .bar{flex:1;height:5px;border-radius:99px;background:var(--line);overflow:hidden}.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2))}.progress button{border:0;background:none;color:var(--gold);font:inherit;font-size:9px;cursor:pointer}
+.q{padding:15px 16px;margin-bottom:9px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.q legend{display:flex;gap:9px;width:100%;padding:0;color:#efe9dc;font-size:12px;line-height:1.65}.q legend span{color:var(--gold);font-family:var(--serif);font-size:10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--muted);font-size:10px;cursor:pointer}.opt:hover{border-color:#4a3c22}.opt.on{border-color:var(--gold);background:#1d1a13;color:var(--ink)}.opt input{position:absolute;opacity:0}.opt small{color:#7f786b;font-size:8px}.opt.on small{color:var(--gold2)}
+.submit{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 0 8px}.submit button{min-width:280px;min-height:46px;border:0;border-radius:9px;background:linear-gradient(135deg,#e2c995,#c9a96a);color:#080907;font:inherit;font-weight:800;font-size:12px;cursor:pointer}.submit button:disabled{opacity:.5;cursor:default}.submit small{color:#7f786b;font-size:9px}
+.result{display:none;margin-top:22px;padding:26px;border:1px solid #3a3528;border-radius:14px;background:radial-gradient(600px 260px at 80% 0%,rgba(201,169,106,.12),transparent 65%),var(--panel)}.result.show{display:block}.rhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.rhead h2{font-family:var(--serif);font-size:28px;margin:8px 0;color:#f5f0e6}.rhead p{margin:0;color:var(--muted);font-size:11px;line-height:1.8;max-width:500px}.grade{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:92px;padding:12px;border:1px solid #4a3c22;border-radius:11px;background:#1d1a13;color:var(--gold2)}.grade strong{font-family:var(--serif);font-size:34px;line-height:1}.grade span{font-size:9px;color:#8d8678}.grade b{margin-top:6px;font-size:10px}
+.dims{display:flex;flex-direction:column;gap:10px;margin:22px 0}.dim{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;color:var(--muted);font-size:10px}.dim .bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}.dim .bar i{display:block;height:100%;background:linear-gradient(90deg,#8b6f3e,var(--gold))}.dim b{text-align:right;color:var(--gold2);font-size:9px}
+.sugg{padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.sugg h3{font-size:12px;color:var(--ink);margin:0 0 9px}.sugg p{display:flex;gap:8px;margin:0 0 7px;color:var(--muted);font-size:10px;line-height:1.7}.sugg p b{color:var(--gold)}.source{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0;color:var(--muted);font-size:10px}.source select{min-height:34px;padding:0 9px;border:1px solid #3a3528;border-radius:7px;background:var(--panel2);color:var(--gold2);font:inherit;font-size:10px}.source small{color:#7f786b;font-size:8px}
+.cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid #4a3c22;border-radius:8px;background:var(--panel2);color:var(--gold2);text-decoration:none;font-size:11px;font-weight:800}.cta a:hover{border-color:var(--gold)}.disclaimer{margin:14px 0 0;color:#7f786b;font-size:8px;line-height:1.7}
+footer{margin-top:34px;color:#6f6a5f;font-size:9px}
+@media(max-width:720px){.opts{grid-template-columns:1fr}.rhead{flex-direction:column-reverse}.result{padding:18px}.dim{grid-template-columns:86px 1fr 44px}.wrap{padding-top:34px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a href="https://opc.zzy.luxe/" target="_blank" rel="noopener">← OPC Studio</a><span>免费 · 不需要注册</span></div>
+  <span class="eyebrow">FREE SELF CHECK</span>
+  <h1>一人公司体检表</h1>
+  <p class="lead">20 道题，检查你的定位、报价、获客、交付和财务五个维度。3 分钟出结果，不采集手机号。</p>
+  <div class="meta"><span>5 个维度</span><span>20 道题</span><span>约 3 分钟</span></div>
+  <div class="progress"><span><b id="answered">0</b>/20 已答</span><div class="bar"><i id="bar"></i></div><button type="button" id="reset">重答</button></div>
+  <div id="list"></div>
+  <div class="submit"><button type="button" id="submit" disabled>还差 20 题</button><small>本工具免费，评分仅用于自检。</small></div>
+  <section class="result" id="result" aria-live="polite"></section>
+  <footer>OPC Studio · 一人公司陪跑 · 结果不构成收入承诺，价格以官网为准。</footer>
+</main>
+<script>
+const dims=[["positioning","定位清晰度","定位"],["pricing","报价体系","报价"],["acquisition","获客渠道","获客"],["delivery","交付标准化","交付"],["finance","财务可见度","财务"]];
+const opts=[["完全没做到",0],["做了一部分，但不稳定",3],["已经稳定做到",5]];
+const qs=[
+["positioning","你能用一句话说清“帮谁、解决什么问题、得到什么结果”吗？"],["positioning","你的目标客户可以具体到某类人、某个场景，而不是“所有中小企业”吗？"],["positioning","最近 5 个客户/咨询，是否来自同一类明确需求？"],["positioning","客户听完你的介绍后，能否准确复述你的价值？"],
+["pricing","你是否有一套明确的三档报价，而不是每次临时拍价格？"],["pricing","报价是否按交付结果定价，而不是按工时或“看着给”？"],["pricing","你是否要求客户先付定金再启动交付？"],["pricing","遇到砍价时，你有明确的边界和退出标准吗？"],
+["acquisition","你是否有一个每周固定执行的获客动作，而不是等转介绍？"],["acquisition","你能否说出最近 30 天新增线索来自哪个具体渠道？"],["acquisition","你是否有一份可重复使用的买家名单或目标客户池？"],["acquisition","你的内容/触达是否有明确的下一步转化路径？"],
+["delivery","你的服务是否有固定交付清单和验收标准？"],["delivery","你是否有一套可以复用的交付 SOP 或模板？"],["delivery","遇到范围蔓延时，你会按合同边界拒绝或加价吗？"],["delivery","交付结束后，你是否会沉淀案例、复盘和可复用资产？"],
+["finance","你清楚每个月的固定成本、现金流和真实时薪吗？"],["finance","你按项目记录收入、成本、工时，而不是只看账户余额吗？"],["finance","你能算出获取一个客户的大致成本吗？"],["finance","你是否有 3–6 个月的生活缓冲，避免被迫接低价单？"]
+];
+const advice={positioning:["把目标客户缩到“某类人 + 某个具体场景”，删掉“都能做”的表述。","用客户原话写一句价值主张，找 3 个目标客户复述，听不懂就重写。","回看最近 5 个咨询，找出共同问题；不共同的客户先不接。"],pricing:["先定三档：诊断、首单、系统，每档写清交付物与不包含项。","把报价从“按工时”改成“按结果”，并写明超出范围的加价规则。","所有项目先收 30%–50% 定金再启动，不接受纯后付。"],acquisition:["固定每周一次获客动作：发内容、进社群或触达 10 个目标客户。","给每个渠道加 UTM，周末记录曝光、点击、预约和成交。","建立 100 人买家名单，按需求强度分 A/B/C 级跟进。"],delivery:["把交付拆成 5–7 个可验收节点，每个节点有交付物和确认人。","沉淀一套 SOP 和模板，第二次交付直接复用。","在合同里写清修改次数、范围边界和超范围计费方式。"],finance:["建立最简单的账本：收入、成本、工时、应收、实收五列。","计算真实时薪：项目实收 ÷ 实际投入工时。","先留出 3–6 个月缓冲金，再考虑扩大投入。"]};
+const answers={};
+const list=document.getElementById("list");
+qs.forEach(([dim,text],i)=>{const fs=document.createElement("fieldset");fs.className="q";fs.innerHTML='<legend><span>'+String(i+1).padStart(2,"0")+'</span>'+text+'</legend><div class="opts"></div>';const box=fs.querySelector(".opts");opts.forEach(([label,score])=>{const l=document.createElement("label");l.className="opt";l.innerHTML='<input type="radio" name="q'+i+'" value="'+score+'"><span>'+label+'</span><small>'+score+' 分</small>';l.querySelector("input").onchange=()=>{answers[i]=score;l.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));l.classList.add("on");update();};box.appendChild(l);});list.appendChild(fs);});
+const answeredEl=document.getElementById("answered"),bar=document.getElementById("bar"),submit=document.getElementById("submit");
+function total(){return Object.values(answers).reduce((a,b)=>a+b,0)}
+function dimScore(d){return qs.reduce((sum,q,i)=>q[0]===d?sum+(answers[i]||0):sum,0)}
+function update(){const n=Object.keys(answers).length;answeredEl.textContent=n;bar.style.width=(n/20*100)+"%";submit.disabled=n<20;submit.textContent=n<20?"还差 "+(20-n)+" 题":"查看体检结果 →";}
+submit.onclick=()=>{const score=total();const grade=score>=80?"A":score>=50?"B":"C";const title=grade==="A"?"结构已经跑通，下一步是放大。":grade==="B"?"方向成立，但闭环还有缺口。":"先停下来补结构，而不是更努力。";const body=grade==="A"?"你的基础盘比较完整。优先补最弱的一项，然后把获客和交付复制到第二个 offer。":grade==="B"?"先不要扩大投入。把最低分的两个维度各做一个 7 天小动作，再决定是否加码。":"当前最缺的是定位、报价或获客中的基础环节。先完成一个最小付费闭环，再谈放大。";const low=[...dims].sort((a,b)=>dimScore(a[0])-dimScore(b[0])).slice(0,2);const tips=low.flatMap(d=>advice[d[0]].slice(0,2)).slice(0,3);const result=document.getElementById("result");result.innerHTML='<div class="rhead"><div><span class="eyebrow">YOUR RESULT</span><h2>'+title+'</h2><p>'+body+'</p></div><div class="grade"><strong>'+score+'</strong><span>/ 100</span><b>'+grade+' 级</b></div></div><div class="dims">'+dims.map(d=>'<div class="dim"><span>'+d[1]+'</span><div class="bar"><i style="width:'+(dimScore(d[0])/20*100)+'%"></i></div><b>'+dimScore(d[0])+' / 20</b></div>').join("")+'</div><div class="sugg"><h3>接下来 7 天最该做的 3 件事</h3>'+tips.map((t,i)=>'<p><b>'+(i+1)+'</b>'+t+'</p>').join("")+'</div><div class="source"><label for="source">你从哪知道这个工具的？</label><select id="source"><option value="">请选择（选填）</option><option>小红书</option><option>B 站</option><option>公众号 / 掘金</option><option>V2EX</option><option>GitHub</option><option>朋友推荐</option><option>其他</option></select><small>只保存在你的浏览器本地。</small></div><div class="cta"><a href="https://opc.zzy.luxe/checkout/?plan=starter" target="_blank" rel="noopener">¥699 启动诊断包</a><a href="https://opc.zzy.luxe/checkout/?plan=lite" target="_blank" rel="noopener">¥4,980 首单版</a><a href="https://opc.zzy.luxe/checkout/?plan=pro" target="_blank" rel="noopener">¥12,800 系统版</a></div><p class="disclaimer">本工具免费，评分仅用于自检，不代表收入预测，也不构成商业承诺。价格以官网定价页为准。</p>';result.classList.add("show");save(score);result.scrollIntoView({behavior:"smooth"});};
+function save(score){try{localStorage.setItem("opc_checkup_result",JSON.stringify({total:score,source:document.getElementById("source")?.value||"",at:new Date().toISOString()}));}catch(e){}}
+document.addEventListener("change",e=>{if(e.target.id==="source")save(total());});
+document.getElementById("reset").onclick=()=>{Object.keys(answers).forEach(k=>delete answers[k]);document.querySelectorAll(".opt").forEach(x=>x.classList.remove("on"));document.querySelectorAll("input[type=radio]").forEach(x=>x.checked=false);document.getElementById("result").classList.remove("show");update();};
+</script>
+</body>
+</html>
